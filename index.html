@@ -1,0 +1,380 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>💜 Our Love Story</title>
+
+<style>
+body{
+  margin:0;
+  font-family:Arial;
+  overflow:hidden;
+  color:white;
+  background:linear-gradient(135deg,#6a5acd,#b78cff,#ffb6ff);
+  background-size:400% 400%;
+  animation:bg 10s infinite;
+}
+
+@keyframes bg{
+  0%{background-position:0% 50%}
+  50%{background-position:100% 50%}
+  100%{background-position:0% 50%}
+}
+
+/* PAGES */
+.page{
+  display:none;
+  height:100vh;
+  justify-content:center;
+  align-items:center;
+  flex-direction:column;
+  text-align:center;
+  padding:20px;
+  background:rgba(0,0,0,0.3);
+  backdrop-filter:blur(10px);
+}
+.active{display:flex;}
+
+button{
+  padding:12px 18px;
+  margin:6px;
+  border:none;
+  border-radius:25px;
+  background:#b78cff;
+  color:white;
+  font-weight:bold;
+}
+
+.nav{margin-top:15px;}
+
+/* PHONE CHAT */
+.phone{
+  width:320px;
+  height:600px;
+  background:#000;
+  border-radius:40px;
+  padding:10px;
+  display:flex;
+  flex-direction:column;
+  overflow:hidden;
+}
+
+.status-bar{
+  color:white;
+  font-size:12px;
+  display:flex;
+  justify-content:space-between;
+  padding:5px 10px;
+}
+
+.wa-header{
+  background:#075E54;
+  padding:10px;
+  color:white;
+  font-weight:bold;
+}
+
+.online{font-size:11px; opacity:0.8;}
+
+.chat-box{
+  flex:1;
+  background:#e5ddd5;
+  padding:10px;
+  overflow-y:auto;
+  display:flex;
+  flex-direction:column;
+}
+
+.msg{
+  max-width:75%;
+  padding:10px;
+  margin:5px;
+  border-radius:10px;
+  font-size:13px;
+  animation:pop 0.3s ease;
+}
+.left{background:white; align-self:flex-start;}
+.right{background:#dcf8c6; align-self:flex-end;}
+
+@keyframes pop{
+  from{opacity:0;transform:translateY(10px)}
+  to{opacity:1;transform:translateY(0)}
+}
+
+/* LETTER */
+.popup{
+  display:none;
+  position:fixed;
+  width:100%;
+  height:100%;
+  top:0;
+  left:0;
+  background:rgba(0,0,0,0.92);
+  justify-content:center;
+  align-items:center;
+}
+
+.letter{
+  background:#f6e7c1;
+  color:#3b2f2f;
+  padding:25px;
+  width:92%;
+  max-width:520px;
+  height:88vh;
+  overflow-y:auto;
+  border-radius:16px;
+  line-height:1.9;
+  font-size:15px;
+}
+
+/* LETTER BUTTONS */
+.closeBtn,.submitBtn{
+  width:100%;
+  padding:12px;
+  margin-top:10px;
+  border:none;
+  border-radius:10px;
+  font-weight:bold;
+}
+.closeBtn{background:#6a5acd;color:white;}
+.submitBtn{background:#ff4d8d;color:white;}
+
+/* PROPOSAL SCENE */
+.overlay{
+  position:fixed;
+  width:100%;
+  height:100%;
+  top:0;
+  left:0;
+  background:rgba(0,0,0,0.95);
+  display:none;
+  justify-content:center;
+  align-items:center;
+  flex-direction:column;
+  text-align:center;
+}
+
+.scene{
+  font-size:18px;
+  animation:fade 0.8s ease;
+}
+
+@keyframes fade{
+  from{opacity:0;transform:translateY(20px)}
+  to{opacity:1;transform:translateY(0)}
+}
+
+.kneel{
+  font-size:60px;
+  animation:kneel 1s ease;
+}
+
+@keyframes kneel{
+  from{opacity:0;transform:translateY(-40px)}
+  to{opacity:1;transform:translateY(0)}
+}
+
+.ring{
+  font-size:70px;
+  animation:ringPop 1s ease;
+}
+
+@keyframes ringPop{
+  0%{transform:scale(0);opacity:0}
+  50%{transform:scale(1.5);opacity:1}
+  100%{transform:scale(0);opacity:0}
+}
+</style>
+</head>
+
+<body>
+
+<!-- PAGE 1 -->
+<div class="page active" id="p1">
+<h1>💜 A Story Begins</h1>
+<button onclick="next()">Start</button>
+</div>
+
+<!-- PAGE 2 -->
+<div class="page" id="p2">
+<h2>Password</h2>
+<input id="pass">
+<div class="nav">
+<button onclick="prevPage()">⬅ Prev</button>
+<button onclick="check()">Unlock</button>
+<button onclick="next()">Next ➡</button>
+</div>
+</div>
+
+<!-- SONG 1 -->
+<div class="page" id="p4">
+<h2>🎵 The Life I Want to Live with You 🥺💗</h2>
+<iframe width="300" height="200" src="https://www.youtube.com/embed/rZYhjdqzQbM"></iframe>
+<div class="nav">
+<button onclick="prevPage()">⬅ Prev</button>
+<button onclick="next()">Next ➡</button>
+</div>
+</div>
+
+<!-- SONG 2 -->
+<div class="page" id="p5">
+<h2>🎵 Life I Had Lived with You 🥹🫂</h2>
+<iframe width="300" height="200" src="https://www.youtube.com/embed/5PuYFzMTFOY"></iframe>
+<div class="nav">
+<button onclick="prevPage()">⬅ Prev</button>
+<button onclick="next()">Next ➡</button>
+</div>
+</div>
+
+<!-- CHAT -->
+<div class="page" id="p6">
+
+<div class="phone">
+
+<div class="status-bar">
+<span>9:41</span>
+<span>🔋100%</span>
+</div>
+
+<div class="wa-header">
+sumii dhatha
+<div class="online">🟢 online</div>
+</div>
+
+<div id="chatBox" class="chat-box"></div>
+
+</div>
+
+<button onclick="startChat()">Start Chat 💬</button>
+
+<div class="nav">
+<button onclick="prevPage()">⬅ Prev</button>
+<button onclick="next()">Next ➡</button>
+</div>
+
+</div>
+
+<!-- LETTER -->
+<div class="page" id="p7">
+<h2>💌 Letter</h2>
+
+<button onclick="openLetter()">Open 💌</button>
+
+<div class="popup" id="pop">
+<div class="letter">
+ Hi love,
+
+i don’t even know when it started, but somewhere between the quiet moments and the chaos of my days, you became my constant… the kind of feeling that doesn’t need loud words to exist 🤍 i carry you in my thoughts without trying, and i miss you in ways i can’t always explain. some days feel heavier without you, like something important is missing, and no distraction really fixes it 🫶
+
+and i know you have your own world, your own people, your family… and that’s okay. it doesn’t change what i feel. the love you show me, the way you’re there for me in your own way — it’s enough for my heart 🫀 i don’t need more than what’s real between us.
+
+the love you gave me and the way you treat me… i’ve honestly never experienced anything like it in my life 🤍 it feels so pure, so real, like something i didn’t even know i needed until you came into my world. you made me feel seen, understood, and cared for in a way that stays with me even in your absence 🫶
+
+and that “fake” marriage we joked about… maybe it was just a moment to you, something light, something playful — but for me, it felt different. in my heart, it felt like my first. not because of the words, but because of the way i feel about you. it wasn’t pretend to me… it was something soft, something real that i quietly held onto 🤍
+
+in my imagination… it’s you and me in a quiet little house, filled with soft moments and laughter, and a tiny baby who has pieces of both of us 🥺🫂 it’s not even about a perfect life… just simple things — waking up next to you, small talks, shared smiles, holding our baby together like we created our own little world 🤍
+
+maybe it’s just my thoughts running away sometimes… but in that space, everything feels calm, safe, and complete — because it’s you
+
+sometimes i sit and think about it, and it still feels unreal… how someone can be this gentle with my heart. no matter what happens, that feeling is something i’ll always hold onto, because it changed me in the softest, most beautiful way 🌙💫
+
+i just hope these days pass softly… that whatever distance or silence is between us fades into something warm again 🌙 because what i feel for you isn’t temporary, it’s the kind that stays even when things aren’t perfect. i don’t need everything to be okay right now… i just need the hope that one day, it will be — and that somehow, we’ll find our way back to each other again 💫
+
+i love you so much, purusha 🤍 you mean more to me than i can ever put into words… in every little moment, in every quiet thought, it’s always you 🫶
+
+and you are my sexiest man ever 🫦❤️‍🔥
+
+<button class="closeBtn" onclick="goProposal()">Close 💌</button>
+<button class="submitBtn" onclick="goProposal()">Submit 💍</button>
+
+</div>
+</div>
+
+<div class="nav">
+<button onclick="prevPage()">⬅ Prev</button>
+<button onclick="next()">Next ➡</button>
+</div>
+</div>
+
+<!-- PROPOSAL SCENE -->
+<div class="overlay" id="overlay">
+
+<div id="step1" class="scene">💬 he is reading your letter...</div>
+
+<div id="step2" class="scene" style="display:none;">💔 heartbeat rising...</div>
+
+<div id="step3" class="scene" style="display:none;">
+<div class="kneel">👩‍🦱🧎‍♀️💍</div>
+She is proposing him 🥺💍
+</div>
+
+<div id="ring" class="ring" style="display:none;">💍</div>
+
+<div id="final" class="scene" style="display:none;">
+<h1>He said YES ❤️</h1>
+</div>
+
+</div>
+
+<script>
+
+let c=1;
+function next(){ if(c<7) show(c+1); }
+function prevPage(){ if(c>1) show(c-1); }
+
+function show(n){
+document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+document.getElementById("p"+n).classList.add("active");
+c=n;
+}
+
+function check(){
+if(pass.value==="01032026") next();
+}
+
+/* CHAT */
+async function startChat(){
+let box=document.getElementById("chatBox");
+box.innerHTML="";
+
+function add(t,s){
+let d=document.createElement("div");
+d.className="msg "+s;
+d.innerText=t;
+box.appendChild(d);
+}
+
+function wait(ms){return new Promise(r=>setTimeout(r,ms));}
+
+add("💗 hi iphone","left"); await wait(700);
+add("❤️ hi","right"); await wait(700);
+add("💗 iloveyou 🫶","left"); await wait(700);
+add("❤️ love you more 💚","right");
+}
+
+/* LETTER */
+function openLetter(){
+document.getElementById("pop").style.display="flex";
+}
+
+function goProposal(){
+document.getElementById("pop").style.display="none";
+document.getElementById("overlay").style.display="flex";
+
+let s1=document.getElementById("step1");
+let s2=document.getElementById("step2");
+let s3=document.getElementById("step3");
+let ring=document.getElementById("ring");
+let final=document.getElementById("final");
+
+setTimeout(()=>{s1.style.display="none";s2.style.display="block";},2000);
+setTimeout(()=>{s2.style.display="none";s3.style.display="block";},4000);
+setTimeout(()=>{s3.style.display="none";ring.style.display="block";},6000);
+setTimeout(()=>{ring.style.display="none";final.style.display="block";},8000);
+}
+
+</script>
+
+</body>
+</html>
